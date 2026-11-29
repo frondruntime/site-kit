@@ -148,13 +148,25 @@ ol {
   color: var(--muted);
 }
 
+/* A group's label is brighter than its links and sits left of them; the links hang from a
+   hairline under it, so a label never reads as one more link. */
 .nav-group-label {
-  padding: calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 1);
+  padding: calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 2);
+  color: var(--display);
+}
+
+.nav-group-context .nav-group-label {
+  padding-top: calc(var(--u) * 1);
+}
+
+.nav-group ul {
+  margin-left: calc(var(--u) * 4);
+  border-left: 1px solid var(--line);
 }
 
 .nav-link {
   display: block;
-  margin: 0 calc(var(--u) * 2);
+  margin: 0 calc(var(--u) * 2) 0 calc(var(--u) * 1);
   padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
   font-size: 0.8125rem;
   color: var(--muted);
