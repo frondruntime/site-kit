@@ -99,6 +99,16 @@ export function renderLlmsIndex(site: LlmsSite, entries: ReadonlyArray<DocEntry>
     }
   }
 
+  // A published page the sidebar leaves out (one the "AI context" group links) is still a page.
+  const listed = new Set(flatSidebarItems(site.sidebar).map((item) => item.slug));
+  const unlisted = docs.filter((doc) => !listed.has(doc.slug));
+  if (unlisted.length > 0) {
+    lines.push("", "## More", "");
+    for (const doc of unlisted) {
+      lines.push(`- [${doc.title}](${site.url}${doc.markdownPath}): ${doc.description}`);
+    }
+  }
+
   lines.push(
     "",
     "## Optional",
