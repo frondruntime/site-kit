@@ -128,6 +128,13 @@ ol {
   margin-bottom: calc(var(--u) * 2);
 }
 
+/* The agent's way in opens the sidebar, set off from the pages by a hairline. */
+.nav-group-context {
+  padding-bottom: calc(var(--u) * 2);
+  margin-bottom: calc(var(--u) * 3);
+  border-bottom: 1px solid var(--line);
+}
+
 /* Sidebar and table-of-contents labels: tracked uppercase, like every other label. */
 .nav-group-label,
 .toc-label {
@@ -141,13 +148,26 @@ ol {
   color: var(--muted);
 }
 
+/* A group's label is brighter than its links and sits left of them; the links hang from a
+   hairline under it, so a label never reads as one more link. */
 .nav-group-label {
-  padding: calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 1);
+  padding: calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 2);
+  color: var(--display);
+}
+
+.nav-group-context .nav-group-label {
+  padding-top: calc(var(--u) * 1);
+}
+
+.nav-group ul {
+  margin-left: calc(var(--u) * 4);
+  border-left: 1px solid var(--line);
 }
 
 .nav-link {
   display: block;
-  margin: 0 calc(var(--u) * 2);
+  /* Pulled onto the hairline, so the current link's frame takes the hairline's place. */
+  margin: 0 calc(var(--u) * 2) 0 -1px;
   padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
   font-size: 0.8125rem;
   color: var(--muted);
