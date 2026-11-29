@@ -6,6 +6,7 @@ import BaseLayout from "@frondruntime/site-kit/layouts/BaseLayout.astro";
 import { docsPath } from "@frondruntime/site-kit/sidebar";
 import Brand from "../components/Brand.astro";
 import { footer, headerLinks, site } from "../site";
+import "@frondruntime/site-kit/styles/landing.css";
 import "../styles/site.css";
 ---
 
@@ -13,7 +14,26 @@ import "../styles/site.css";
   <SiteHeader brand={Brand} links={headerLinks} />
   <main>
     <p><InlineCode text="The kit's `fixture`." /></p>
-    <a class="action" href={docsPath("start")}>Read the docs</a>
+    <a class="action btn-primary" href={docsPath("start")}>Read the docs</a>
+    <section class="section" id="points">
+      <div class="section-shell">
+        <a class="section-anchor" href="#points">POINTS</a>
+        <header class="section-header">
+          <h2>One claim, one sample.</h2>
+          <p>A section's header, with its docs link.</p>
+          <a class="section-doclink" href={docsPath("start")}>Start</a>
+        </header>
+        <div class="points">
+          <article class="point point-sticky">
+            <div class="point-text">
+              <h3>A sticky claim</h3>
+              <p>It stays in view while its code scrolls past.</p>
+            </div>
+            <pre><code>const sample = "code";</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
   <SiteFooter {...footer} />
 </BaseLayout>

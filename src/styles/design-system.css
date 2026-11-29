@@ -547,6 +547,39 @@ body > :where(:not(.site-background)) {
   text-transform: uppercase;
 }
 
+/* The primary action, on the landing, the Effect page, and the 404 page, is a beam frame, like the
+   brand mark: a lit line at 70% with lit corners. Hover and focus brighten the line and the fill
+   and add --bloom-frame. */
+:is(.btn-primary, .page-action-primary) {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--lit-line);
+  border-radius: 0;
+  background: var(--beam-corners);
+  background-color: rgb(var(--accent-rgb) / 0.08);
+  color: var(--accent);
+  transition:
+    background var(--duration-beam),
+    border-color var(--duration-beam),
+    box-shadow var(--duration-beam),
+    color var(--duration-beam);
+}
+
+:is(.btn-primary, .page-action-primary):is(:hover, :focus-visible) {
+  border-color: var(--lit-line-hover);
+  background-color: rgb(var(--accent-rgb) / 0.14);
+  box-shadow: var(--bloom-frame);
+}
+
+/* A press flashes the fill and thickens the line inward by a pixel, at once. */
+:is(.btn-primary, .page-action-primary):active {
+  background-color: rgb(var(--accent-rgb) / 0.24);
+  box-shadow:
+    var(--bloom-frame),
+    inset 0 0 0 1px var(--lit-line-hover);
+  transition-duration: 0s;
+}
+
 /* The secondary action, beside the primary one on the landing, the Effect page, and the 404 page,
    is a muted link with the beam underline, not a second frame. */
 .btn-secondary {
