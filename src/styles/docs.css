@@ -166,7 +166,8 @@ ol {
 
 .nav-link {
   display: block;
-  margin: 0 calc(var(--u) * 2) 0 calc(var(--u) * 1);
+  /* Pulled onto the hairline, so the current link's frame takes the hairline's place. */
+  margin: 0 calc(var(--u) * 2) 0 -1px;
   padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
   font-size: 0.8125rem;
   color: var(--muted);
