@@ -58,6 +58,18 @@ import "../styles/site.css";
             ))
           }
         </ul>
+        <ol class="fused">
+          {
+            ["One", "Two", "Three", "Four"].map((title) => (
+              <li class="fused-cell">
+                <div class="fused-text">
+                  <h3>{title}</h3>
+                  <p>Text-only cells wrap onto a second row.</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </section>
   </main>

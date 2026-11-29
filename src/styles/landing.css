@@ -155,15 +155,19 @@
 }
 
 /* ─── Fused frame ─── */
-/* A row of cells in one frame: the cells share 1px dividers in --line, and a code block in a cell
-   sits flush in it, so the frame's border and corner dots are the only ones. Each cell is its text
-   (.fused-text), then its code; a subgrid lines the texts and the code blocks up across the row.
-   --fused-columns sets the row's width in cells; at 1100px and under the cells stack. */
+/* Cells in one frame: they share 1px dividers in --line, and a code block in a cell sits flush in
+   it, so the frame's border and corner dots are the only ones. A cell is its text (.fused-text),
+   then, if it has one, its code; a subgrid lines the texts and the code blocks up across a row.
+   --fused-columns sets a row's width in cells, and the cells wrap onto further rows; at 1100px and
+   under they stack. Each cell draws its dividers as shadows into the 1px gap above and left of
+   it; along the frame's edge they fall on its border, in the same color, so nothing clips the
+   dots and a part-filled last row keeps the frame whole. */
 .fused {
   --corner-inset: -1px;
   --fused-columns: 3;
   display: grid;
   grid-template-columns: repeat(var(--fused-columns), minmax(0, 1fr));
+  gap: 1px;
   margin: 0;
   padding: 0;
   border: 1px solid var(--line);
@@ -177,10 +181,10 @@
   grid-template-rows: subgrid;
   gap: 0;
   min-width: 0;
-}
-
-.fused-cell + .fused-cell {
-  border-left: 1px solid var(--line);
+  box-shadow:
+    -1px 0 0 var(--line),
+    0 -1px 0 var(--line),
+    -1px -1px 0 var(--line);
 }
 
 .fused-text {
@@ -236,17 +240,7 @@
 
 @media (max-width: 1100px) {
   .fused {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .fused-cell {
-    grid-row: auto;
-    grid-template-rows: none;
-  }
-
-  .fused-cell + .fused-cell {
-    border-top: 1px solid var(--line);
-    border-left: 0;
+    --fused-columns: 1;
   }
 }
 
