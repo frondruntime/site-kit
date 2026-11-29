@@ -59,34 +59,6 @@
   gap: 12px;
 }
 
-/* The primary action is a beam frame; the secondary action beside it is the shared beam-underlined
-   link, .btn-secondary (design-system.css). */
-.page-action-primary {
-  height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--lit-line);
-  border-radius: 0;
-  background: var(--beam-corners);
-  background-color: var(--lit-fill);
-  color: var(--accent);
-  transition:
-    border-color var(--duration-beam),
-    background var(--duration-beam);
-}
-
-.page-action-primary:hover,
-.page-action-primary:focus-visible {
-  border-color: var(--lit-line-hover);
-  background-color: var(--lit-fill-hover);
-}
-
-/* A press flashes the fill and thickens the line inward by a pixel, at once. */
-.page-action-primary:active {
-  background-color: rgb(var(--accent-rgb) / 0.24);
-  box-shadow: inset 0 0 0 1px var(--lit-line-hover);
-  transition-duration: 0s;
-}
-
 /* ─── 404 ─── */
 .notfound-main {
   display: flex;

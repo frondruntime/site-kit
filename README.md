@@ -28,7 +28,7 @@ package ships source, so there is no build step.
 | `components/DocsShell.astro` | A docs page under the header: sidebar, page, table of contents, pagination, and the drawer, copy, and scrollspy scripts. The footer goes in its `footer` slot. |
 | `components/PreviewBanner.astro`, `InlineCode.astro`, `SiteBackground.astro` | The strip above a docs page, text with backticked code, the page background. |
 | `components/GoogleAnalytics.astro`, `VercelAnalytics.astro`, `analytics` | Analytics, off unless a production build sets `PUBLIC_ANALYTICS=on`; GA also needs `PUBLIC_GA_ID`. |
-| `styles/design-system.css`, `docs.css`, `page.css` | The tokens and shared components, the docs pages, the 404 page. |
+| `styles/design-system.css`, `docs.css`, `landing.css`, `page.css` | The tokens and shared components (the primary and secondary actions among them), the docs pages, a landing's sections and points, the 404 page. |
 | `plugins` | The Markdown pipeline: `docsRemarkPlugins({ corpusPath, repositoryBlob })` and `docsRehypePlugins`, and each plugin alone. |
 | `code-theme`, `palette`, `fonts` | The syntax theme, the build-time copy of the token colors, the `plexMono` font entry. |
 | `collection` | `docsCollection()`, the `docs` content collection. |

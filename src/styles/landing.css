@@ -1,0 +1,237 @@
+/* ═══════════════════════════════════════════════════════════
+   LANDING
+   The parts every landing page in the family shares: a section's shell, rule, id, and header,
+   and the points that pair a claim with its code. Each landing adds its hero and its demos.
+   Load after design-system.css.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Sections ─── */
+
+.section {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+.section-shell {
+  position: relative;
+  display: grid;
+  gap: 48px;
+  width: var(--shell-width);
+  margin: 0 auto;
+  padding: 112px 0;
+}
+
+/* A section's rule is a trace leaving a pad: a hollow 5px square on the line at the shell's left
+   edge, and from it a lit stretch of the line that fades into the plain rule. The section's link
+   stands under the rule's right end, as a readout. */
+.section-shell::before {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  z-index: 1;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--lit-line);
+  background: var(--bg);
+  content: "";
+}
+
+.section-shell::after {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: min(480px, 60%);
+  height: 1px;
+  background: linear-gradient(90deg, var(--lit-trace), transparent);
+  content: "";
+  transform-origin: left;
+}
+
+/* A section's id leads with --hash-small, the # drawn as a piece of the hero graph, as a docs
+   heading's anchor does. */
+.section-anchor {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--dim);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: color var(--duration-beam) ease;
+}
+
+.section-anchor::before {
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  content: "";
+  mask: var(--hash-small) center / 9px 9px no-repeat;
+}
+
+.section-anchor:hover,
+.section-anchor:focus-visible {
+  color: var(--accent);
+}
+
+/* As a section scrolls in, its trace is drawn out from the pad, once per pass, tied to the scroll
+   and not to a clock. A browser without scroll timelines runs the animation in 0s, its default
+   duration, so the trace is drawn at once; so is it under reduced motion. The rule takes no
+   @supports guard, because Biome stops checking selector order after an @supports block. */
+.section-shell::after {
+  animation: trace-draw linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 30%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-shell::after {
+    animation: none;
+  }
+}
+
+@keyframes trace-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.section-header {
+  display: grid;
+  gap: 20px;
+}
+
+/* Two or more doc links under a lede share one row on a desktop and stack on a phone. */
+.section-doclinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+@media (max-width: 640px) {
+  .section-doclinks {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+.section-header code {
+  color: var(--ink-bright);
+  font-size: 0.92em;
+}
+
+.section-header > p {
+  max-width: 640px;
+  margin: 0;
+  color: var(--lede);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.section-header h2 {
+  margin: 0;
+  max-width: 960px;
+  color: var(--display);
+  font-size: clamp(2rem, 4.8vw, 5rem);
+  line-height: 0.97;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+/* A quiet link into the docs, the last line of a section's header, under its intro. Descriptive
+   anchor text, underlined like the hero's secondary action, not dressed up like a button. The
+   header is a grid, which would stretch the link and its underline across the whole cell. */
+.section-doclink {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  padding: 4px 0;
+  color: var(--link);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Points ─── */
+/* A claim on the left, the code that shows it on the right, with no box around the pair. */
+
+.point .shiki {
+  font-size: 0.78rem;
+}
+
+.points {
+  display: grid;
+  gap: 0;
+}
+
+.point {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 24px;
+  align-items: start;
+  min-width: 0;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+
+.point:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.point:last-child {
+  padding-bottom: 0;
+}
+
+/* The right column of a point that shows more than its sample: the sample, then its demo. */
+.point-stack {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  min-width: 0;
+}
+
+.point-text {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+.point h3 {
+  margin: 0;
+  color: var(--display);
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.point p {
+  margin: 0;
+  color: var(--lede);
+  line-height: 1.65;
+}
+
+.point p code {
+  color: var(--ink-bright);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+/* Side by side, a point whose code runs far past its claim keeps the claim in view while the code
+   scrolls past, and stops at the point's end. The page marks those points; no script, no motion. */
+@media (min-width: 1101px) {
+  .point-sticky .point-text {
+    position: sticky;
+    top: 32px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .point {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
