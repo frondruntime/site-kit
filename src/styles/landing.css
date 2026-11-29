@@ -154,6 +154,102 @@
   letter-spacing: 0.02em;
 }
 
+/* ─── Fused frame ─── */
+/* A row of cells in one frame: the cells share 1px dividers in --line, and a code block in a cell
+   sits flush in it, so the frame's border and corner dots are the only ones. Each cell is its text
+   (.fused-text), then its code; a subgrid lines the texts and the code blocks up across the row.
+   --fused-columns sets the row's width in cells; at 1100px and under the cells stack. */
+.fused {
+  --corner-inset: -1px;
+  --fused-columns: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--fused-columns), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 40%, var(--bg));
+  list-style: none;
+}
+
+.fused-cell {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  gap: 0;
+  min-width: 0;
+}
+
+.fused-cell + .fused-cell {
+  border-left: 1px solid var(--line);
+}
+
+.fused-text {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: 24px;
+}
+
+.fused-text h3 {
+  margin: 0;
+  color: var(--display);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.fused-text p {
+  margin: 0;
+  color: var(--lede);
+  font-size: 0.84rem;
+  line-height: 1.58;
+}
+
+.fused-text p code {
+  color: var(--ink-bright);
+  font-size: 0.88em;
+}
+
+/* A code block in a cell drops its own frame and dots; its bar keeps one line above and one
+   below, and its body fills the row, so the cells end level. */
+.fused .code-block {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.fused .code-block::after {
+  content: none;
+}
+
+.fused .code-block .code-bar {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.fused .code-block .shiki {
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 1100px) {
+  .fused {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fused-cell {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .fused-cell + .fused-cell {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
 /* ─── Points ─── */
 /* A claim on the left, the code that shows it on the right, with no box around the pair. */
 

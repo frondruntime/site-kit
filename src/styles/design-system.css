@@ -394,13 +394,20 @@ html {
    lighting in --duration-control and fading in --duration-decay. A panel whose border is its own
    sets --corner-inset to -1px, so the dots cover the border's corners; one whose border is on its
    children keeps 0. */
-:where(.code-block, .code-frame, .info-card, .pinna-bench-legend, .pinna-bench-disclaimer) {
+:where(.code-block, .code-frame, .info-card, .fused, .pinna-bench-legend, .pinna-bench-disclaimer) {
   --corner: var(--accent);
   --corner-inset: 0;
   position: relative;
 }
 
-:where(.code-block, .code-frame, .info-card, .pinna-bench-legend, .pinna-bench-disclaimer)::after {
+:where(
+    .code-block,
+    .code-frame,
+    .info-card,
+    .fused,
+    .pinna-bench-legend,
+    .pinna-bench-disclaimer
+  )::after {
   position: absolute;
   inset: var(--corner-inset);
   background:
@@ -419,6 +426,7 @@ html {
     .code-block,
     .code-frame,
     .info-card,
+    .fused,
     .pinna-bench-legend,
     .pinna-bench-disclaimer
   ):hover::after {

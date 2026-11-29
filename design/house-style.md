@@ -160,6 +160,15 @@ property names, and punctuation, live in the theme alone.
   fill, to stay readable over the graph. The hero's primary action, the 404
   page's primary action, the add() panel, the sidebar's current page, and
   the docs pagination under the pointer use it.
+- **Fused frame** (`.fused`, `.fused-cell`, `.fused-text`). A row of
+  cells in one 1px `--line` frame over a 40% `--panel` fill, with the
+  frame's corner dots. Cells share 1px dividers, as the principles grid
+  does; each holds its text padded 24px, then a code block flush to its
+  edges, whose own frame and dots drop and whose bar keeps a line above and
+  below. A subgrid lines the texts and code up across the row, and the
+  bodies fill it, so the cells end level. Three cells by default
+  (`--fused-columns`); at 1100px and under they stack. Frond's sign-out
+  panel fuses its panes the same way.
 - **Focus ring.** Every link and button shows the same 2px ring in the lit
   color, 3px out, square. The hero graph's own controls draw their focus
   inside the graph.
