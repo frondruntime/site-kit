@@ -217,8 +217,12 @@
 
 /* A code block in a cell drops its own frame and dots; its bar keeps one line above and one
    below, and its body fills the row, so the cells end level. */
+/* Its one column is minmax(0, 1fr), not the implicit auto: an auto track takes the min-content width
+   of the code's longest line, which pushes the page past a phone's viewport instead of scrolling
+   inside the block. */
 .fused .code-block {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   min-width: 0;
 }
