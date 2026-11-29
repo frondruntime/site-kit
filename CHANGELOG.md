@@ -4,6 +4,9 @@ One line per change a site must act on: a renamed token, a changed prop, a moved
 
 ## Unreleased
 
+- New fused frame in `landing.css`: `.fused` (`.fused-cell`s in one frame with corner dots, sharing
+  dividers, `--fused-columns` to a row, 3 by default) and `.fused-text`. A code block in a cell sits
+  flush. A site that drew its own card row or divided grid moves to these classes.
 - New product hue tokens `--pinna`, `--frond`, `--react`, `--effect` and the classes `.hue-pinna`,
   `.hue-frond`, `.hue-react`, `.hue-effect`. A site replaces its own product-word color rules with
   them, so a product's name reads in the same color on every site. `--react` and `--effect` are

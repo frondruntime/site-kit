@@ -34,6 +34,44 @@ import "../styles/site.css";
         </div>
       </div>
     </section>
+    <section class="section" id="fused">
+      <div class="section-shell">
+        <a class="section-anchor" href="#fused">FUSED</a>
+        <header class="section-header">
+          <h2>Cells in one frame.</h2>
+        </header>
+        <ul class="fused">
+          {
+            ["First", "Second", "Third"].map((title) => (
+              <li class="fused-cell">
+                <div class="fused-text">
+                  <h3>{title}</h3>
+                  <p>A claim, then its code, flush in the cell.</p>
+                </div>
+                <div class="code-block">
+                  <div class="code-bar">
+                    <span>sample</span>
+                  </div>
+                  <pre class="shiki"><code>const cell = "code";</code></pre>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <ol class="fused">
+          {
+            ["One", "Two", "Three", "Four"].map((title) => (
+              <li class="fused-cell">
+                <div class="fused-text">
+                  <h3>{title}</h3>
+                  <p>Text-only cells wrap onto a second row.</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
   </main>
   <SiteFooter {...footer} />
 </BaseLayout>
