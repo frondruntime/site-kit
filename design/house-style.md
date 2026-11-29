@@ -167,8 +167,10 @@ property names, and punctuation, live in the theme alone.
   whose own frame and dots drop and whose bar keeps a line above and below.
   A subgrid lines the texts and code up across a row, and the bodies fill
   it, so the cells end level. Three cells to a row by default
-  (`--fused-columns`); at 1100px and under they stack. Frond's sign-out
-  panel fuses its panes the same way.
+  (`--fused-columns`); at 1100px and under they stack. A cell's code block
+  is one `minmax(0, 1fr)` column, so a long line scrolls inside the block
+  and never widens the page past a phone's viewport, as the implicit auto
+  column did at 375px. Frond's sign-out panel fuses its panes the same way.
 - **Focus ring.** Every link and button shows the same 2px ring in the lit
   color, 3px out, square. The hero graph's own controls draw their focus
   inside the graph.
@@ -360,7 +362,9 @@ only a live state, a failure, or identity.
   the window on every move, lit plus marks, and a lit fill on the cell
   under the pointer and its neighbors were rendered and dropped as too
   loud for a background. It is `.site-background-pointer` in
-  `design-system.css`, fed by `src/components/SiteBackground.astro`.
+  `design-system.css`, fed by `src/components/SiteBackground.astro`. The
+  background clips its layers, so the 440px lens never counts toward the
+  page's width on a narrow screen.
 - **Panels end in dots, as a beam frame does.** Code panels, the docs'
   code frames, the landing's info cards, and the benchmark legend and
   disclaimer carry a 3px square on each corner of their frame, the same
