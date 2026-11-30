@@ -4,6 +4,10 @@ One line per change a site must act on: a renamed token, a changed prop, a moved
 
 ## Unreleased
 
+- Pinna is renamed Sorus, and its names here move with it: `--pinna` is `--sorus`, `.hue-pinna` is
+  `.hue-sorus`, and `.pinna-bench-legend`, `.pinna-bench-disclaimer`, `.pinna-bench-notes-row`, and
+  `.pinna-point-test` are `.sorus-bench-legend`, `.sorus-bench-disclaimer`, `.sorus-bench-notes-row`,
+  and `.sorus-point-test`. No old name is kept; a site that used one renames it.
 - New fused frame in `landing.css`: `.fused` (`.fused-cell`s in one frame with corner dots, sharing
   dividers, `--fused-columns` to a row, 3 by default) and `.fused-text`. A code block in a cell sits
   flush. A site that drew its own card row or divided grid moves to these classes.
