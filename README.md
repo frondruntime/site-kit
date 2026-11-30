@@ -4,7 +4,7 @@ The parts the Frond family's sites share, as Astro source: components, layouts, 
 Markdown plugins, and small helpers. It is not a site generator. Each site keeps its own Astro
 config, routes, content collection config, landing, and corpus, and imports what it uses from here.
 
-Pinna's site (`frondruntime/pinna`, `apps/site`) and Frond's site (`frondruntime/frond-private`,
+Sorus's site (`frondruntime/sorus`, `apps/site`) and Frond's site (`frondruntime/frond-private`,
 `apps/site`) use it.
 
 ## Install

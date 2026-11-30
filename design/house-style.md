@@ -5,8 +5,8 @@ the docs shell, and the motion and ornament rules behind them. The
 stylesheets in `src/styles` hold the values. This file records what was
 decided and why.
 
-The rules were settled on Pinna's site and moved here whole from its
-`design/brief.md`, so their examples name Pinna's pages: the landing, the
+The rules were settled on Sorus's site and moved here whole from its
+`design/brief.md`, so their examples name Sorus's pages: the landing, the
 hero graph, and the Effect page. A site keeps its own brief for what is
 only its own, such as a landing or a hero, and that brief wins for that
 site. A departure two sites take moves here.
@@ -22,7 +22,7 @@ the look without it.
 `design-system.css` holds the tokens, the reset, the shared components,
 the header, and the footer, and every page loads it through `BaseLayout`.
 `docs.css` and `page.css` (the 404 page) hold those pages' own rules, and
-a site's landing stylesheet, such as Pinna's `landing.css`, its landing's.
+a site's landing stylesheet, such as Sorus's `landing.css`, its landing's.
 A site's token values, such as its footer art, go in a stylesheet of its
 own.
 
@@ -51,9 +51,9 @@ that are still literals are listed after the alpha table.
 - **Accents:** `--accent` (the lit color), `--cyan`, `--amber`, `--red`,
   `--green`. The `-rgb` triplets (`--accent-rgb` and the rest)
   exist for tints that take an alpha.
-- **Product hues:** `--pinna` lime and `--frond` green, the family's own
+- **Product hues:** `--sorus` lime and `--frond` green, the family's own
   products. A site's `--accent` is its own product's hue; a word naming the
-  other product takes `.hue-pinna` or `.hue-frond`, so each reads in one
+  other product takes `.hue-sorus` or `.hue-frond`, so each reads in one
   color on every site. The frameworks the family builds on, React and
   Effect, read in neutral `--ink` through `--react`, `--effect`,
   `.hue-react`, and `.hue-effect`. Their hues are kept off:
@@ -113,7 +113,7 @@ answers hover and focus in `--duration-control` (0.12s) and decays in
 drawer slides in `--duration-drawer` (0.2s), and the hero graph eases a
 state change in `--duration-graph` (0.3s) and enters in `--duration-enter`
 (0.4s). The graph's flash and step timings live in
-the site's own code that runs them, such as Pinna's
+the site's own code that runs them, such as Sorus's
 `apps/site/src/lib/frondScene.ts`. A control's
 transition names `--duration-beam`, which holds the decay at rest and the
 control's speed under `:hover` or `:focus-visible`, so one transition

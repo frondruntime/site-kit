@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   PINNA DESIGN SYSTEM
+   SORUS DESIGN SYSTEM
    Shared tokens, reset, base typography, and brand mark.
    Imported by both the landing (/) and the docs layout.
    ═══════════════════════════════════════════════════════════ */
@@ -53,7 +53,7 @@
      --accent is its own product's hue; a word naming the other product takes that product's token.
      Frameworks the family builds on (React, Effect) read in neutral --ink. Their hues are kept in
      --react-hue and --effect-hue: a site lights them with --react: var(--react-hue). */
-  --pinna: #c8f26b;
+  --sorus: #c8f26b;
   --frond: var(--green);
   --react: var(--ink);
   --effect: var(--ink);
@@ -337,10 +337,10 @@ html {
 :where(
     .prose a,
     .section-header > p a,
-    .pinna-point-test,
+    .sorus-point-test,
     .suite-grid a,
     .suite-figure-files a,
-    .pinna-bench-notes-row a,
+    .sorus-bench-notes-row a,
     .site-footer-meta a,
     .section-doclink,
     .btn-secondary
@@ -359,10 +359,10 @@ html {
 :where(
     .prose a,
     .section-header > p a,
-    .pinna-point-test,
+    .sorus-point-test,
     .suite-grid a,
     .suite-figure-files a,
-    .pinna-bench-notes-row a,
+    .sorus-bench-notes-row a,
     .site-footer-meta a,
     .section-doclink,
     .btn-secondary
@@ -395,7 +395,7 @@ html {
    lighting in --duration-control and fading in --duration-decay. A panel whose border is its own
    sets --corner-inset to -1px, so the dots cover the border's corners; one whose border is on its
    children keeps 0. */
-:where(.code-block, .code-frame, .info-card, .fused, .pinna-bench-legend, .pinna-bench-disclaimer) {
+:where(.code-block, .code-frame, .info-card, .fused, .sorus-bench-legend, .sorus-bench-disclaimer) {
   --corner: var(--accent);
   --corner-inset: 0;
   position: relative;
@@ -406,8 +406,8 @@ html {
     .code-frame,
     .info-card,
     .fused,
-    .pinna-bench-legend,
-    .pinna-bench-disclaimer
+    .sorus-bench-legend,
+    .sorus-bench-disclaimer
   )::after {
   position: absolute;
   inset: var(--corner-inset);
@@ -428,8 +428,8 @@ html {
     .code-frame,
     .info-card,
     .fused,
-    .pinna-bench-legend,
-    .pinna-bench-disclaimer
+    .sorus-bench-legend,
+    .sorus-bench-disclaimer
   ):hover::after {
   opacity: 1;
   transition-duration: var(--duration-control);
@@ -487,8 +487,8 @@ html {
 
 /* A word that names a product, in that product's hue on every site. In :where(), so a site's own
    rule on the same word still wins. */
-:where(.hue-pinna) {
-  color: var(--pinna);
+:where(.hue-sorus) {
+  color: var(--sorus);
 }
 
 :where(.hue-frond) {
