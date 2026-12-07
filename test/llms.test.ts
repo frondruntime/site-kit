@@ -82,3 +82,22 @@ test("a section page's Markdown copy is also served at its HTML URL plus .md", (
   expect(copies.map((copy) => copy.path)).toEqual(["/docs/start/index.md", "/docs/start.md"]);
   expect(copies[0]?.body).toBe(copies[1]?.body);
 });
+
+test("the section copy at its URL plus .md makes its relative links absolute", () => {
+  const section: DocEntry = {
+    ...page("start", "Start"),
+    filePath: "src/content/docs/start/index.md",
+    body: [
+      "See [why](why.md#top), [operations](../work/operations.md), and [x](https://x.dev/a.md).",
+      "```md",
+      "[kept](kept.md)",
+      "```",
+    ].join("\n"),
+  };
+  const [original, alias] = renderMarkdownPages(site, [section]);
+  expect(original?.body).toContain("[why](why.md#top), [operations](../work/operations.md)");
+  expect(alias?.body).toContain(
+    "[why](/docs/start/why.md#top), [operations](/docs/work/operations.md), and [x](https://x.dev/a.md).",
+  );
+  expect(alias?.body).toContain("[kept](kept.md)");
+});
