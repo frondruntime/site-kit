@@ -46,6 +46,11 @@ export interface SiteIdentity {
   readonly licenseUrl: string;
   readonly author: SitePerson;
   readonly organization: SiteOrganization;
+  /**
+   * The site's search endpoint for agents, with its site key (`lib/agentSearch.ts`). When set,
+   * every page carries its verification tag and a note only agents read.
+   */
+  readonly search?: string | undefined;
 }
 
 /** A header link. `id` names it for `current`. */

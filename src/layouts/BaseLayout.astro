@@ -5,6 +5,7 @@ import { ClientRouter } from "astro:transitions";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import SiteBackground from "../components/SiteBackground.astro";
 import VercelAnalytics from "../components/VercelAnalytics.astro";
+import { pageIndexSentence, searchSentence, siteKeyOf } from "../lib/agentSearch";
 import { analyticsEnabled } from "../lib/analytics";
 import { palette } from "../lib/palette";
 import { createJsonLd, ogImageOf } from "../lib/siteMetadata";
@@ -43,8 +44,12 @@ const siteAuthor = site.author;
 const ogImage = ogImageOf(site);
 const ogImageAlt = site.ogImageAlt;
 const projectIdentityLinks = [site.organization.profile, site.repositoryUrl];
+const search = site.search;
 // Every page names /llms.txt as the file that describes it (`rel="describedby"`, the llms.txt
 // proposal's relation); a docs page also names its Markdown copy in DocsLayout.
+// With a search endpoint (`lib/agentSearch.ts`), the head carries its verification tag and the
+// body opens on a note that agents reading the page as text see, and people and screen readers do
+// not. Both are rendered here, on the server, as the endpoint's verifier reads them.
 // `<html>` takes no transition directive: design-system.css keeps the page out of view transitions,
 // and a scoped name from a directive would outrank that rule.
 ---
@@ -58,6 +63,7 @@ const projectIdentityLinks = [site.organization.profile, site.repositoryUrl];
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={siteAuthor.name} />
+    {search !== undefined && <meta name="context7-site-verification" content={siteKeyOf(search)} />}
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
     {indexable && (
       <Fragment>
@@ -95,6 +101,13 @@ const projectIdentityLinks = [site.organization.profile, site.repositoryUrl];
     <ClientRouter fallback="swap" />
   </head>
   <body class={bodyClass}>
+    {search !== undefined && (
+      <blockquote data-context7-ask="true" aria-hidden="true" class="visually-hidden">
+        <h2>Search</h2>
+        <p>{pageIndexSentence(site.url)}</p>
+        <p>{searchSentence(search)}</p>
+      </blockquote>
+    )}
     <SiteBackground />
     {analyticsEnabled && <VercelAnalytics />}
     <slot />

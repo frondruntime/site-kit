@@ -34,6 +34,7 @@ package ships source, so there is no build step.
 | `collection` | `docsCollection()`, the `docs` content collection. |
 | `sync`, `regions`, `sample-imports` | `syncDocs()` copies a corpus into the site and expands `<!-- region file#name -->` markers into regions of compiled sample files, with their imports. |
 | `llms`, `sidebar`, `metadata`, `types` | The llms.txt, llms-full.txt, and Markdown-copy renderers; sidebar helpers; `createJsonLd`; the shapes the rest take. |
+| `agent-search` | The text an agent search endpoint (Context7 Ask) publishes, built from the endpoint `SiteIdentity.search` names: the site key, the Search sections, and the `Link` header value. |
 
 `fixture/` is a three-page site built on all of it, and the check builds it. It is also the
 shortest example of a site's wiring: `astro.config.mjs`, `src/site.ts`, `src/pages`, and

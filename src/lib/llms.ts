@@ -5,6 +5,7 @@
  */
 
 import type { SidebarGroup } from "../types.ts";
+import { llmsSearchSection, markdownSearchSection } from "./agentSearch.ts";
 import { docsPath, flatSidebarItems } from "./sidebar.ts";
 
 /** The fields of a `docs` collection entry (`docsCollection`) these files read. */
@@ -30,6 +31,11 @@ export interface LlmsSite {
   /** The line under llms-full.txt's summary line. */
   readonly fullIntro: string;
   readonly sidebar: ReadonlyArray<SidebarGroup>;
+  /**
+   * The site's search endpoint for agents (`SiteIdentity.search`). When set, each file opens on a
+   * Search section that names it.
+   */
+  readonly search?: string | undefined;
 }
 
 type LlmsDoc = {
@@ -71,14 +77,26 @@ export function markdownPath(entry: DocEntry): string {
     : `/docs/${entry.id}.md`;
 }
 
-/** Each page's Markdown copy: its title and description, then its source body. */
+/**
+ * Each page's Markdown copy: the Search section when the site has one, its title and description,
+ * then its source body.
+ */
 export function renderMarkdownPages(
   site: LlmsSite,
   entries: ReadonlyArray<DocEntry>,
 ): ReadonlyArray<{ readonly path: string; readonly body: string }> {
+  const search =
+    site.search === undefined ? [] : [markdownSearchSection(site.search, site.url), ""];
   return orderedDocs(site, entries).map((doc) => ({
     path: doc.markdownPath,
-    body: `${[`# ${doc.title}`, "", doc.description ? `> ${doc.description}` : "", "", doc.body]
+    body: `${[
+      ...search,
+      `# ${doc.title}`,
+      "",
+      doc.description ? `> ${doc.description}` : "",
+      "",
+      doc.body,
+    ]
       .filter((line, index, lines) => line !== "" || lines[index - 1] !== "")
       .join("\n")
       .trim()}\n`,
@@ -89,6 +107,7 @@ export function renderLlmsIndex(site: LlmsSite, entries: ReadonlyArray<DocEntry>
   const docs = orderedDocs(site, entries);
   const bySlug = new Map(docs.map((doc) => [doc.slug, doc]));
   const lines: string[] = [`# ${site.name}`, "", `> ${site.description}`, "", site.intro];
+  if (site.search !== undefined) lines.push("", llmsSearchSection(site.search));
 
   for (const group of site.sidebar) {
     const groupDocs = group.items.flatMap((item) => bySlug.get(item.slug) ?? []);
@@ -141,6 +160,7 @@ export function renderLlmsFull(site: LlmsSite, entries: ReadonlyArray<DocEntry>)
     "",
     site.fullIntro,
     "",
+    ...(site.search === undefined ? [] : [llmsSearchSection(site.search), ""]),
     ...pages.flatMap((page) => ["---", "", page, ""]),
   ]
     .join("\n")

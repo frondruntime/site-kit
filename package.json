@@ -18,6 +18,7 @@
     "./sidebar": "./src/lib/sidebar.ts",
     "./metadata": "./src/lib/siteMetadata.ts",
     "./llms": "./src/lib/llms.ts",
+    "./agent-search": "./src/lib/agentSearch.ts",
     "./sync": "./src/lib/sync.ts",
     "./regions": "./src/lib/regions.ts",
     "./sample-imports": "./src/lib/sampleImports.ts",
