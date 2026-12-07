@@ -79,7 +79,8 @@ export function markdownPath(entry: DocEntry): string {
 
 /**
  * Each page's Markdown copy: the Search section when the site has one, its title and description,
- * then its source body.
+ * then its source body. A section page's copy is served at both `/docs/start/index.md` and
+ * `/docs/start.md`.
  */
 export function renderMarkdownPages(
   site: LlmsSite,
@@ -87,9 +88,8 @@ export function renderMarkdownPages(
 ): ReadonlyArray<{ readonly path: string; readonly body: string }> {
   const search =
     site.search === undefined ? [] : [markdownSearchSection(site.search, site.url), ""];
-  return orderedDocs(site, entries).map((doc) => ({
-    path: doc.markdownPath,
-    body: `${[
+  return orderedDocs(site, entries).flatMap((doc) => {
+    const body = `${[
       ...search,
       `# ${doc.title}`,
       "",
@@ -99,8 +99,14 @@ export function renderMarkdownPages(
     ]
       .filter((line, index, lines) => line !== "" || lines[index - 1] !== "")
       .join("\n")
-      .trim()}\n`,
-  }));
+      .trim()}\n`;
+    // A section page's HTML URL is `/docs/start`, so "add .md to any page URL" (the search note)
+    // reaches `/docs/start.md`: it serves the same copy as `/docs/start/index.md`.
+    const section = doc.markdownPath.endsWith("/index.md")
+      ? [{ path: `${doc.markdownPath.slice(0, -"/index.md".length)}.md`, body }]
+      : [];
+    return [{ path: doc.markdownPath, body }, ...section];
+  });
 }
 
 export function renderLlmsIndex(site: LlmsSite, entries: ReadonlyArray<DocEntry>): string {

@@ -72,3 +72,13 @@ test("the Link header and the site key come from the one endpoint", () => {
   expect(siteKeyOf(searchEndpoint)).toBe("ask_test");
   expect(() => siteKeyOf("https://context7.com/api/v2/ask")).toThrow();
 });
+
+test("a section page's Markdown copy is also served at its HTML URL plus .md", () => {
+  const section: DocEntry = {
+    ...page("start", "Start"),
+    filePath: "src/content/docs/start/index.md",
+  };
+  const copies = renderMarkdownPages(site, [section]);
+  expect(copies.map((copy) => copy.path)).toEqual(["/docs/start/index.md", "/docs/start.md"]);
+  expect(copies[0]?.body).toBe(copies[1]?.body);
+});
