@@ -4,6 +4,9 @@ One line per change a site must act on: a renamed token, a changed prop, a moved
 
 ## Unreleased
 
+- `renderMarkdownPages` also returns a section page's copy at `/docs/<section>.md`, beside
+  `/docs/<section>/index.md`, so adding `.md` to any docs URL reaches a copy, as the search note
+  says. A site's `[...path].md` route serves it with no change.
 - New optional `search` on `SiteIdentity` and `LlmsSite`: a site's agent search endpoint (Context7
   Ask), with its site key. When set, `BaseLayout` adds the verification tag to the head and a
   visually hidden note at the top of the body, and llms.txt, llms-full.txt, and each Markdown copy
