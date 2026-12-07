@@ -101,12 +101,39 @@ export function renderMarkdownPages(
       .join("\n")
       .trim()}\n`;
     // A section page's HTML URL is `/docs/start`, so "add .md to any page URL" (the search note)
-    // reaches `/docs/start.md`: it serves the same copy as `/docs/start/index.md`.
+    // reaches `/docs/start.md`: it serves the copy at `/docs/start/index.md`, with its relative
+    // links made absolute, as they would otherwise resolve one folder up.
     const section = doc.markdownPath.endsWith("/index.md")
-      ? [{ path: `${doc.markdownPath.slice(0, -"/index.md".length)}.md`, body }]
+      ? [
+          {
+            path: `${doc.markdownPath.slice(0, -"/index.md".length)}.md`,
+            body: absoluteLinks(body, doc.markdownPath),
+          },
+        ]
       : [];
     return [{ path: doc.markdownPath, body }, ...section];
   });
+}
+
+/**
+ * Rewrites the relative link targets of a Markdown copy served at `path` as root-relative paths,
+ * outside fenced code, so the copy reads the same from another URL.
+ */
+function absoluteLinks(body: string, path: string): string {
+  const base = new URL(path, "https://site.invalid");
+  let fenced = false;
+  return body
+    .split("\n")
+    .map((line) => {
+      if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+      if (fenced) return line;
+      return line.replace(/\]\(([^)\s]+)/g, (match, target: string) => {
+        if (/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(target)) return match;
+        const resolved = new URL(target, base);
+        return `](${resolved.pathname}${resolved.hash}`;
+      });
+    })
+    .join("\n");
 }
 
 export function renderLlmsIndex(site: LlmsSite, entries: ReadonlyArray<DocEntry>): string {
