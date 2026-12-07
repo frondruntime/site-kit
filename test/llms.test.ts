@@ -1,5 +1,12 @@
 import { expect, test } from "bun:test";
-import { type DocEntry, type LlmsSite, renderLlmsIndex } from "../src/lib/llms.ts";
+import { searchLinkHeader, siteKeyOf } from "../src/lib/agentSearch.ts";
+import {
+  type DocEntry,
+  type LlmsSite,
+  renderLlmsFull,
+  renderLlmsIndex,
+  renderMarkdownPages,
+} from "../src/lib/llms.ts";
 
 const site: LlmsSite = {
   name: "Site",
@@ -27,4 +34,41 @@ test("llms.txt lists a published page the sidebar leaves out, under More", () =>
 
 test("llms.txt has no More group when the sidebar lists every page", () => {
   expect(renderLlmsIndex(site, [page("start", "Start")])).not.toContain("## More");
+});
+
+const searchEndpoint = "https://context7.com/api/v2/ask?siteKey=ask_test";
+const searchLine =
+  "This site has a search endpoint: https://context7.com/api/v2/ask?siteKey=ask_test&query=<URL-encoded question>.";
+
+test("llms.txt and llms-full.txt open on the Search section after the summary", () => {
+  const searching = { ...site, search: searchEndpoint };
+  const index = renderLlmsIndex(searching, [page("start", "Start")]);
+  expect(index).toStartWith(`# Site\n\n> A site.\n\nIts pages.\n\n## Search\n\n${searchLine}`);
+  const full = renderLlmsFull(searching, [page("start", "Start")]);
+  expect(full).toStartWith(
+    `# Site Documentation\n\n> A site.\n\nEvery page.\n\n## Search\n\n${searchLine}`,
+  );
+});
+
+test("each Markdown copy opens on the Search section, above its title", () => {
+  const [copy] = renderMarkdownPages({ ...site, search: searchEndpoint }, [page("start", "Start")]);
+  expect(copy?.body).toStartWith(
+    `## Search\n\nPage index: https://example.dev/llms.txt. Add .md to any page URL for its Markdown.\n\n${searchLine}`,
+  );
+  expect(copy?.body).toContain(
+    "No API key is needed. If nothing matches, it says so.\n\n# Start\n",
+  );
+});
+
+test("no Search section without a search endpoint", () => {
+  expect(renderLlmsIndex(site, [page("start", "Start")])).not.toContain("## Search");
+  expect(renderMarkdownPages(site, [page("start", "Start")])[0]?.body).toStartWith("# Start");
+});
+
+test("the Link header and the site key come from the one endpoint", () => {
+  expect(searchLinkHeader(searchEndpoint, "https://example.dev")).toBe(
+    '<https://context7.com/api/v2/ask?siteKey=ask_test>; rel="search"; type="text/plain"; title="Search example.dev"',
+  );
+  expect(siteKeyOf(searchEndpoint)).toBe("ask_test");
+  expect(() => siteKeyOf("https://context7.com/api/v2/ask")).toThrow();
 });

@@ -4,6 +4,11 @@ One line per change a site must act on: a renamed token, a changed prop, a moved
 
 ## Unreleased
 
+- New optional `search` on `SiteIdentity` and `LlmsSite`: a site's agent search endpoint (Context7
+  Ask), with its site key. When set, `BaseLayout` adds the verification tag to the head and a
+  visually hidden note at the top of the body, and llms.txt, llms-full.txt, and each Markdown copy
+  open on a Search section. `@frondruntime/site-kit/agent-search` builds the `Link` header value,
+  which a site puts in its `vercel.json`. A site without `search` changes nothing.
 - Pinna is renamed Sorus, and its names here move with it: `--pinna` is `--sorus`, `.hue-pinna` is
   `.hue-sorus`, and `.pinna-bench-legend`, `.pinna-bench-disclaimer`, `.pinna-bench-notes-row`, and
   `.pinna-point-test` are `.sorus-bench-legend`, `.sorus-bench-disclaimer`, `.sorus-bench-notes-row`,

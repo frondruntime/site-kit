@@ -336,6 +336,11 @@ screen-reader utility's 1px.
   a previous or next link takes the sidebar's current-page frame: a 1px lit
   line at 0.7 alpha, the lit corners, a 0.06 fill, and its text in the lit
   color. At rest it keeps its plain frame.
+- **The agent search note adds nothing a person sees.** A site with a
+  search endpoint (`SiteIdentity.search`) gets a note at the top of every
+  page's body that names it, for agents that read the page as text. It
+  takes `.visually-hidden` and `aria-hidden`, so the look and the
+  accessibility tree are unchanged; its one visible trace is a head tag.
 
 ### Vector display
 

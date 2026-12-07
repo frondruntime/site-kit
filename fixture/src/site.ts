@@ -2,6 +2,9 @@ import { docsPath } from "@frondruntime/site-kit/sidebar";
 import type { HeaderLink, SidebarGroup, SiteIdentity } from "@frondruntime/site-kit/types";
 import nav from "./config/nav.json";
 
+/** The fixture's search endpoint for agents; a made-up key, so the check covers the tag and note. */
+export const search = "https://context7.com/api/v2/ask?siteKey=ask_fixture";
+
 /** What the fixture says about itself, for the kit's components and helpers. */
 export const site: SiteIdentity = {
   name: "Fixture",
@@ -23,6 +26,7 @@ export const site: SiteIdentity = {
     url: "https://frondruntime.dev",
     profile: "https://github.com/frondruntime",
   },
+  search,
 };
 
 export const sidebar: ReadonlyArray<SidebarGroup> = nav.groups;
